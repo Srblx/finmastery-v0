@@ -3,7 +3,7 @@ import React from 'react';
 // Navigation links selon l'image
 const navigationLinks = [
   { href: '#', label: 'Accueil', active: true },
-  { href: '#', label: 'Savoir-Faire' },
+  { href: '#', label: 'savoir-faire' },
   { href: '#', label: 'Modules' },
   { href: '#', label: 'Contact' },
 ];
@@ -12,7 +12,6 @@ export default function Component() {
   return (
     <header className="bg-slate-900 px-6 py-4 sticky top-0 z-50">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
-        {/* Logo à gauche */}
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg">
             <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -22,7 +21,6 @@ export default function Component() {
           <span className="text-white text-xl font-semibold">FinMastery</span>
         </div>
 
-        {/* Navigation à droite */}
         <nav className="hidden md:flex items-center space-x-8">
           {navigationLinks.map((link, index) => (
             <a
@@ -39,7 +37,6 @@ export default function Component() {
           ))}
         </nav>
 
-        {/* Menu mobile */}
         <button className="md:hidden text-white">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path

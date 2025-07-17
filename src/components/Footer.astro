@@ -1,0 +1,28 @@
+<footer class="bg-slate-900 border-t border-white/10 py-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+    <div class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 FinMastery. Tous droits réservés.</div>
+    <div
+      id="meexr-badge"
+      class="cursor-pointer transition-opacity hover:opacity-80"
+      onclick={`window.open('https://green-id.dev/', '_blank')`}
+    >
+    </div>
+    <div class="flex items-center space-x-4">
+      <div class="text-gray-400 text-sm">
+        Éco-conçu avec <a
+          href="https://green-id.dev/"
+          target="_blank"
+          rel="noreferrer"
+          class="text-white">Green-id</a
+        >
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const script = document.createElement('script');
+  script.src = 'https://badge.meexr.fr/scripts/badge.min.js';
+  script.defer = true;
+  document.body.appendChild(script);
+</script>

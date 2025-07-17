@@ -1,0 +1,198 @@
+---
+import IconSun from './IconSun.astro';
+import IconMoon from './IconMoon.astro';
+import IconSunLarge from './IconSunLarge.astro';
+import IconCheck from './IconCheck.astro';
+import IconWarning from './IconWarning.astro';
+import IconMoonButton from './IconMoonButton.astro';
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-800 rounded-lg p-2 transition-colors duration-200"
+  aria-label="Toggle theme"
+>
+  <div id="theme-toggle-light-icon">
+    <IconSun />
+  </div>
+
+  <div id="theme-toggle-dark-icon" class="hidden">
+    <IconMoon />
+  </div>
+</button>
+
+<div
+  id="eco-warning-modal"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+>
+  <div
+    class="bg-white dark:bg-slate-800 rounded-2xl p-8 m-4 max-w-md w-full shadow-2xl border border-gray-200 dark:border-gray-700"
+  >
+    <div class="text-center mb-6">
+      <div
+        class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-emerald-400 to-green-500 rounded-full flex items-center justify-center"
+      >
+        <IconSunLarge class="w-8 h-8 text-white" />
+      </div>
+      <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Mode Clair Détecté</h3>
+      <p class="text-gray-600 dark:text-gray-300 text-lg">
+        Chez FinMastery, nous recommandons le mode sombre 🌙
+      </p>
+    </div>
+
+    <div class="space-y-4 mb-6">
+      <div class="flex items-start gap-3">
+        <IconCheck class="w-5 h-5 text-emerald-500 mt-1 flex-shrink-0" />
+        <div>
+          <p class="font-semibold text-gray-900 dark:text-white">🌱 Plus écologique</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            Jusqu&apos;à 60% d&apos;économie d&apos;énergie sur écrans OLED
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <IconCheck class="w-5 h-5 text-emerald-500 mt-1 flex-shrink-0" />
+        <div>
+          <p class="font-semibold text-gray-900 dark:text-white">👁️ Repos des yeux</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            Réduit la fatigue oculaire et la lumière bleue
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <IconCheck class="w-5 h-5 text-emerald-500 mt-1 flex-shrink-0" />
+        <div>
+          <p class="font-semibold text-gray-900 dark:text-white">🔋 Autonomie prolongée</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            Améliore la durée de vie de votre appareil
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 mb-6 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+      <IconWarning class="w-5 h-5 text-amber-500 flex-shrink-0" />
+      <p class="text-sm text-amber-700 dark:text-amber-300">
+        <strong>Impact carbone :</strong> Le mode clair consomme plus d&apos;énergie et augmente les
+        émissions CO₂
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <button
+        id="keep-dark-mode"
+        class="w-full bg-gradient-to-r from-emerald-500 to-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-emerald-600 hover:to-green-700 transition-all duration-200 flex items-center justify-center gap-2"
+      >
+        <IconMoonButton class="w-5 h-5" />
+        Garder le Mode Sombre (Recommandé)
+      </button>
+
+      <button
+        id="continue-light-mode"
+        class="w-full border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200"
+      >
+        Continuer en Mode Clair
+      </button>
+    </div>
+
+    <div class="mt-4">
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="checkbox"
+          id="dont-show-again"
+          class="rounded border-gray-300 text-emerald-500 focus:ring-emerald-500"
+        />
+        <span class="text-sm text-gray-600 dark:text-gray-400">Ne plus afficher ce message</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  const lightIcon = document.getElementById('theme-toggle-light-icon');
+  const darkIcon = document.getElementById('theme-toggle-dark-icon');
+  const ecoModal = document.getElementById('eco-warning-modal');
+  const keepDarkBtn = document.getElementById('keep-dark-mode');
+  const continueLightBtn = document.getElementById('continue-light-mode');
+  const dontShowAgainCheckbox = document.getElementById('dont-show-again') as HTMLInputElement;
+
+  const currentTheme = localStorage.getItem('theme') || 'dark';
+  const dontShowWarning = localStorage.getItem('dont-show-eco-warning') === 'true';
+
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function updateIcons(theme: string) {
+    if (theme === 'dark') {
+      lightIcon?.classList.remove('hidden');
+      darkIcon?.classList.add('hidden');
+    } else {
+      lightIcon?.classList.add('hidden');
+      darkIcon?.classList.remove('hidden');
+    }
+  }
+
+  function applyTheme(theme: string) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    updateIcons(theme);
+  }
+
+  function showEcoModal() {
+    ecoModal?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function hideEcoModal() {
+    ecoModal?.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  updateIcons(currentTheme);
+
+  themeToggle?.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+
+    if (currentTheme === 'dark') {
+      if (!dontShowWarning) {
+        showEcoModal();
+      } else {
+        applyTheme('light');
+      }
+    } else {
+      applyTheme('dark');
+    }
+  });
+
+  keepDarkBtn?.addEventListener('click', () => {
+    hideEcoModal();
+
+    if (dontShowAgainCheckbox && dontShowAgainCheckbox.checked) {
+      localStorage.setItem('dont-show-eco-warning', 'true');
+    }
+  });
+
+  continueLightBtn?.addEventListener('click', () => {
+    applyTheme('light');
+    hideEcoModal();
+
+    if (dontShowAgainCheckbox && dontShowAgainCheckbox.checked) {
+      localStorage.setItem('dont-show-eco-warning', 'true');
+    }
+  });
+
+  ecoModal?.addEventListener('click', (e) => {
+    if (e.target === ecoModal) {
+      hideEcoModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !ecoModal?.classList.contains('hidden')) {
+      hideEcoModal();
+    }
+  });
+</script>

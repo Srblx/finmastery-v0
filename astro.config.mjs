@@ -3,7 +3,6 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 
-// Configuration simplifiée pour corriger les erreurs
 export default defineConfig({
   integrations: [react()],
 
