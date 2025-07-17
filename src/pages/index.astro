@@ -4,21 +4,18 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout>
   <div class="min-h-screen flex flex-col items-center justify-center px-4 py-20">
-    <!-- Hero Section -->
     <div class="text-center max-w-4xl mx-auto mb-16">
       <h1
-        class="text-6xl md:text-7xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-6"
+        class="text-6xl md:text-7xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent mb-6"
       >
         FinMastery
       </h1>
       <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
         Maîtrisez l&apos;art de l&apos;investissement moderne avec un expert passionné
       </p>
-
-      <!-- CTA Buttons -->
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
         <button
-          class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-8 py-4 rounded-sm text-lg font-semibold hover:from-purple-600 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-purple-500/25 flex items-center gap-2"
+          class="bg-gradient-to-r from-emerald-500 to-purple-700 text-white px-8 py-4 rounded-sm text-lg font-semibold hover:from-emerald-600 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -30,7 +27,7 @@ import Layout from '../layouts/Layout.astro';
           Découvrir les Modules
         </button>
         <button
-          class="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-sm text-lg font-semibold hover:bg-purple-400 hover:text-white transition-all duration-300 flex items-center gap-2"
+          class="border-2 border-emerald-400 text-emerald-400 px-8 py-4 rounded-sm text-lg font-semibold hover:bg-gradient-to-r hover:from-emerald-400 hover:to-purple-700 hover:text-white hover:border-purple-700 transition-all duration-300 flex items-center gap-2"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -44,16 +41,13 @@ import Layout from '../layouts/Layout.astro';
         </button>
       </div>
     </div>
-
-    <!-- Excellence Card -->
     <div class="w-full max-w-6xl mx-auto">
       <div
-        class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-cyan-400/20 backdrop-blur-sm border border-white/10 shadow-2xl"
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-400/20 backdrop-blur-sm border border-white/10 shadow-2xl"
       >
-        <!-- Background Pattern -->
         <div class="absolute inset-0 opacity-30">
           <div
-            class="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-purple-400 to-transparent rounded-full blur-xl"
+            class="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-emerald-400 to-transparent rounded-full blur-xl"
           >
           </div>
           <div
@@ -61,50 +55,45 @@ import Layout from '../layouts/Layout.astro';
           >
           </div>
           <div
-            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-2xl"
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-teal-400/20 to-emerald-400/20 rounded-full blur-2xl"
           >
           </div>
         </div>
 
-        <!-- Chart Pattern Overlay -->
         <div class="absolute inset-0 opacity-20">
           <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
-            <!-- Chart lines -->
             <path
               d="M20 150 L60 120 L100 140 L140 100 L180 110 L220 80 L260 90 L300 60 L340 70 L380 40"
               stroke="url(#gradient)"
               stroke-width="2"
               fill="none"></path>
-            <!-- Chart bars -->
-            <rect x="50" y="120" width="8" height="30" fill="rgba(99, 102, 241, 0.3)"></rect>
-            <rect x="70" y="110" width="8" height="40" fill="rgba(99, 102, 241, 0.3)"></rect>
-            <rect x="90" y="100" width="8" height="50" fill="rgba(99, 102, 241, 0.3)"></rect>
-            <rect x="110" y="90" width="8" height="60" fill="rgba(99, 102, 241, 0.3)"></rect>
-            <!-- Circular elements -->
+            <rect x="50" y="120" width="8" height="30" fill="rgba(16, 185, 129, 0.3)"></rect>
+            <rect x="70" y="110" width="8" height="40" fill="rgba(16, 185, 129, 0.3)"></rect>
+            <rect x="90" y="100" width="8" height="50" fill="rgba(16, 185, 129, 0.3)"></rect>
+            <rect x="110" y="90" width="8" height="60" fill="rgba(16, 185, 129, 0.3)"></rect>
             <circle
               cx="200"
               cy="100"
               r="30"
-              stroke="rgba(34, 197, 94, 0.3)"
+              stroke="rgba(6, 182, 212, 0.3)"
               stroke-width="2"
               fill="none"></circle>
             <circle
               cx="200"
               cy="100"
               r="20"
-              stroke="rgba(34, 197, 94, 0.5)"
+              stroke="rgba(6, 182, 212, 0.5)"
               stroke-width="1"
               fill="none"></circle>
             <defs>
               <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" style="stop-color:rgb(99, 102, 241);stop-opacity:1"></stop>
-                <stop offset="100%" style="stop-color:rgb(34, 197, 94);stop-opacity:1"></stop>
+                <stop offset="0%" style="stop-color:rgb(16, 185, 129);stop-opacity:1"></stop>
+                <stop offset="100%" style="stop-color:rgb(6, 182, 212);stop-opacity:1"></stop>
               </linearGradient>
             </defs>
           </svg>
         </div>
 
-        <!-- Content -->
         <div class="relative z-10 p-12 md:p-16 text-center">
           <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
             L&apos;Excellence en Finance
@@ -116,42 +105,35 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
   </div>
-
-  <!-- Section Pourquoi FinMastery -->
   <div class="bg-slate-900 px-6 py-16">
     <div class="max-w-7xl mx-auto">
-      <!-- Titre et description -->
       <div class="text-center mb-16">
         <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Pourquoi FinMastery ?</h2>
         <p class="text-xl text-gray-300 max-w-3xl mx-auto">
           Une approche moderne et personnalisée de l&apos;éducation financière
         </p>
       </div>
-
-      <!-- Grille des cartes -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Carte 1: Expertise Reconnue -->
         <div class="group cursor-pointer">
           <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-purple-600/20 to-blue-600/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
+            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-violet-600/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
           >
-            <!-- Image avec overlay gradient -->
             <div class="relative h-64 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-blue-500/30">
-              </div>
               <div
-                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM3QzNBRUQiIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
+                class="absolute inset-0"
+                style="background:linear-gradient(135deg, rgba(165, 81, 248, 0.8) 0%, rgba(6, 212, 171, 0.6) 100%);"
               >
               </div>
-              <!-- Icône graphique -->
+              <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMEI5ODEiIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
+              >
+              </div>
               <div class="absolute inset-0 flex items-center justify-center">
                 <svg class="w-16 h-16 text-white/80" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm5-18v4h3V3h-3z"></path>
                 </svg>
               </div>
             </div>
-
-            <!-- Contenu -->
             <div class="p-6">
               <h3 class="text-2xl font-bold text-white mb-3">Expertise Reconnue</h3>
               <p class="text-gray-300 leading-relaxed">
@@ -160,20 +142,20 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
         </div>
-
-        <!-- Carte 2: Pédagogie Moderne -->
         <div class="group cursor-pointer">
           <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-500/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
+            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-600/20 via-teal-500/20 to-cyan-400/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
           >
-            <!-- Image avec overlay gradient -->
             <div class="relative h-64 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-blue-500/30 to-cyan-400/30"></div>
               <div
-                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMwNjlGRjIiIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
+                class="absolute inset-0"
+                style="background:  linear-gradient(135deg, rgba(165, 81, 248, 0.8) 0%, rgba(6, 212, 171, 0.6) 100%);"
               >
               </div>
-              <!-- Icône éducation -->
+              <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMwNkI2RDciIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
+              >
+              </div>
               <div class="absolute inset-0 flex items-center justify-center">
                 <svg class="w-16 h-16 text-white/80" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-5.5 8.5l5.5 3 5.5-3L12 14.5l-5.5-3z"
@@ -181,8 +163,6 @@ import Layout from '../layouts/Layout.astro';
                 </svg>
               </div>
             </div>
-
-            <!-- Contenu -->
             <div class="p-6">
               <h3 class="text-2xl font-bold text-white mb-3">Pédagogie Moderne</h3>
               <p class="text-gray-300 leading-relaxed">
@@ -191,21 +171,20 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
         </div>
-
-        <!-- Carte 3: Approche Pratique -->
         <div class="group cursor-pointer">
           <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500/20 to-green-500/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
+            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-600/20 via-teal-500/20 to-cyan-400/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
           >
-            <!-- Image avec overlay gradient -->
             <div class="relative h-64 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-cyan-400/30 to-green-400/30">
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(135deg, rgba(165, 81, 248, 0.8) 0%, rgba(6, 212, 171, 0.6) 100%);"
+              >
               </div>
               <div
                 class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMwNkI2RDciIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwQjk4MSIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
               >
               </div>
-              <!-- Icône étoile -->
               <div class="absolute inset-0 flex items-center justify-center">
                 <svg class="w-16 h-16 text-white/80" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -214,8 +193,6 @@ import Layout from '../layouts/Layout.astro';
                 </svg>
               </div>
             </div>
-
-            <!-- Contenu -->
             <div class="p-6">
               <h3 class="text-2xl font-bold text-white mb-3">Approche Pratique</h3>
               <p class="text-gray-300 leading-relaxed">
@@ -224,21 +201,20 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
         </div>
-
-        <!-- Carte 4: Communauté Engagée -->
         <div class="group cursor-pointer">
           <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-green-500/20 to-purple-500/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
+            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-violet-600/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
           >
-            <!-- Image avec overlay gradient -->
             <div class="relative h-64 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-green-400/30 to-purple-400/30">
-              </div>
               <div
-                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMEI5ODEiIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdDM0FFRCIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
+                class="absolute inset-0"
+                style="background: linear-gradient(135deg, rgba(165, 81, 248, 0.8) 0%, rgba(6, 212, 171, 0.6) 100%);"
               >
               </div>
-              <!-- Icône communauté -->
+              <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMEI5ODEiIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
+              >
+              </div>
               <div class="absolute inset-0 flex items-center justify-center">
                 <svg class="w-16 h-16 text-white/80" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -247,8 +223,6 @@ import Layout from '../layouts/Layout.astro';
                 </svg>
               </div>
             </div>
-
-            <!-- Contenu -->
             <div class="p-6">
               <h3 class="text-2xl font-bold text-white mb-3">Communauté Engagée</h3>
               <p class="text-gray-300 leading-relaxed">
@@ -260,28 +234,74 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
   </div>
-
-  <!-- Section CTA -->
-  <div class="bg-gradient-to-br from-slate-800 to-slate-900 px-6 py-20">
-    <div class="max-w-4xl mx-auto text-center">
-      <!-- Titre principal -->
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">
-        Prêt à transformer votre avenir financier ?
-      </h2>
-
-      <!-- Description -->
-      <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
-        Découvrez mes modules d&apos;expertise et commencez votre parcours vers
-        <br />
-        l&apos;indépendance financière
-      </p>
-
-      <!-- Bouton CTA -->
-      <button
-        class="bg-gradient-to-r from-purple-500 to-cyan-500 text-white px-12 py-4 rounded-sm text-xl font-semibold hover:from-purple-600 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+  <div class="px-6 py-20" style="background-color: #1a1b39;">
+    <div class="max-w-6xl mx-auto">
+      <div
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-violet-600/20 backdrop-blur-sm border border-white/10 shadow-2xl"
       >
-        Découvrir Mon Expertise
-      </button>
+        <div class="absolute inset-0 opacity-30">
+          <div
+            class="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-violet-400 to-transparent rounded-full blur-xl"
+          >
+          </div>
+          <div
+            class="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-purple-400 to-transparent rounded-full blur-xl"
+          >
+          </div>
+          <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-indigo-400/20 to-violet-400/20 rounded-full blur-2xl"
+          >
+          </div>
+        </div>
+
+        <div class="relative z-10 px-12 py-16 text-center">
+          <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">
+            Prêt à transformer votre avenir financier ?
+          </h2>
+          <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+            Découvrez mes modules d&apos;expertise et commencez votre parcours vers
+            <br />
+            l&apos;indépendance financière
+          </p>
+          <button
+            class="bg-gradient-to-r from-teal-500 to-purple-700 text-white px-12 py-4 rounded-sm text-xl font-semibold hover:from-teal-600 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+          >
+            Découvrir Mon Expertise
+          </button>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-white/10 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+      <div class="text-gray-400 text-sm mb-4 md:mb-0">
+        © 2024 FinMastery. Tous droits réservés.
+      </div>
+      <div
+        id="meexr-badge"
+        class="cursor-pointer transition-opacity hover:opacity-80"
+        onclick={`window.open('https://green-id.dev/', '_blank')`}
+      >
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="text-gray-400 text-sm">
+          Éco-conçu avec <a
+            href="https://green-id.dev/"
+            target="_blank"
+            rel="noreferrer"
+            class="text-white">Green-id</a
+          >
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const script = document.createElement('script');
+    script.src = 'https://badge.meexr.fr/scripts/badge.min.js';
+    script.defer = true;
+    document.body.appendChild(script);
+  </script>
 </Layout>
