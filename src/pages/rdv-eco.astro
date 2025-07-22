@@ -1,0 +1,317 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <div class="min-h-screen px-4 py-20 light:bg-white dark:bg-gray-900">
+    <div class="text-center mb-10">
+      <h1
+        class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-green-600 via-emerald-400 to-teal-500 bg-clip-text text-transparent mb-4"
+      >
+        Prendre Rendez-vous
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-2 font-bold">
+        Privilégiez les créneaux éco-responsables pour limiter l&apos;impact environnemental des
+        appels visio.
+      </p>
+      <p class="text-base text-gray-300 max-w-2xl mx-auto">
+        Certains créneaux sont plus écologiques (badge vert). <span
+          class="font-bold text-md text-emerald-400">Privilégiez-les si possible.</span
+        >
+      </p>
+    </div>
+
+    <div class="w-full max-w-4xl mx-auto mb-10">
+      <div
+        class="light:bg-gray-50 dark:bg-gray-700 rounded-2xl border border-gray-300 dark:border-gray-700 shadow-xl p-6 overflow-x-auto"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <button
+            id="prev-month"
+            class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold"
+            >&lt;</button
+          >
+          <div class="text-xl font-bold text-white" id="calendar-title"></div>
+          <button
+            id="next-month"
+            class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold"
+            >&gt;</button
+          >
+        </div>
+        <div class="overflow-x-auto">
+          <table id="calendar-table" class="calendar-table w-full text-sm">
+            <thead>
+              <tr id="calendar-days"></tr>
+            </thead>
+            <tbody id="calendar-body"></tbody>
+          </table>
+        </div>
+        <!-- Légende calendrier -->
+        <div class="flex gap-6 items-center my-6 justify-center text-center">
+          <div class="flex items-center gap-2">
+            <span
+              class="inline-block w-5 h-5 rounded-full"
+              style="background-color:rgba(34,197,94,0.2); border:2px solid #22c55e;"></span>
+            <span class="text-sm text-green-600 font-medium">Créneau éco-responsable</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span
+              class="inline-block w-5 h-5 rounded-full"
+              style="background-color:rgba(59,130,246,0.2); border:2px solid #3b82f6;"></span>
+            <span class="text-sm text-[#3C7DEB] font-medium">Créneau standard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-2xl mx-auto">
+      <div
+        class="bg-white/90 dark:bg-gray-900 rounded-2xl p-8 border border-gray-300 dark:border-gray-700 shadow-xl"
+      >
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Vos Informations</h2>
+        <form id="appointment-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="firstName" class="block text-sm font-bold text-gray-900 mb-2"
+                >Prénom *</label
+              >
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                required
+                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none bg-white/80"
+                placeholder="Votre prénom"
+              />
+            </div>
+            <div>
+              <label for="lastName" class="block text-sm font-bold text-gray-900 mb-2">Nom *</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                required
+                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none bg-white/80"
+                placeholder="Votre nom"
+              />
+            </div>
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-bold text-gray-900 mb-2">Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none bg-white/80"
+              placeholder="votre@email.com"
+            />
+          </div>
+          <div>
+            <label for="selected-slots" class="block text-sm font-bold text-gray-900 mb-2"
+              >Créneau sélectionné *</label
+            >
+            <input
+              type="text"
+              id="selected-slots"
+              name="selected-slots"
+              readonly
+              required
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-white/80 text-gray-900 font-medium"
+              placeholder="Sélectionnez un créneau dans le calendrier ci-dessus"
+            />
+          </div>
+          <div class="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <input
+              type="checkbox"
+              id="consent"
+              name="consent"
+              required
+              class="w-5 h-5 text-green-500 border-gray-300 rounded focus:ring-green-500"
+            />
+            <label for="consent" class="text-sm text-gray-900 font-medium"
+              >J&apos;accepte d&apos;être contacté pour un rendez-vous éco-responsable</label
+            >
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-green-500 via-emerald-400 to-teal-400 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:from-teal-400 hover:to-green-500 transition-all duration-300 shadow-lg hover:shadow-green-500/25 flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              ></path>
+            </svg>
+            Réserver Mon Rendez-vous
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /** @type {string[]} */
+    const daysLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+    /** @type {string[]} */
+    const ecoSlots = ['2025-07-16', '2025-07-18', '2025-07-22'];
+    /** @type {string[]} */
+    const polluantSlots = ['2025-07-15', '2025-07-19'];
+    /** @type {string[]} */
+    const ecoTimeSlots = ['08:00', '09:00', '10:00'];
+    /** @type {string[]} */
+    const standardTimeSlots = ['15:00', '16:00', '17:00', '18:00'];
+
+    /** @type {string|null} */
+    let selectedDay: string | null = null;
+    /** @type {number} */
+    let currentMonth = new Date().getMonth();
+    /** @type {number} */
+    let currentYear = new Date().getFullYear();
+
+    /**
+     * @param {Date} date
+     * @returns {string[]}
+     */
+    function getTimeSlotsForDay(date: Date) {
+      const day = date.getDay();
+      if (day === 6) return ecoTimeSlots;
+      if (day >= 2 && day <= 5) return standardTimeSlots;
+      return [];
+    }
+
+    function renderCalendar() {
+      /** @type {HTMLElement|null} */
+      const tableBody = document.getElementById('calendar-body');
+      /** @type {HTMLElement|null} */
+      const tableHead = document.getElementById('calendar-days');
+      /** @type {HTMLElement|null} */
+      const title = document.getElementById('calendar-title');
+      if (!tableBody || !tableHead || !title) return;
+      tableBody.innerHTML = '';
+      tableHead.innerHTML = '';
+      daysLabels.forEach((day) => {
+        const th = document.createElement('th');
+        th.textContent = day;
+        tableHead.appendChild(th);
+      });
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      const startDay = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const today = new Date();
+      let weekRow = document.createElement('tr');
+      for (let i = 0; i < startDay; i++) {
+        weekRow.appendChild(document.createElement('td'));
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(currentYear, currentMonth, day);
+        const dateStr = date.toISOString().split('T')[0];
+        const td = document.createElement('td');
+        const isToday = date.toDateString() === today.toDateString();
+        const isSelected = selectedDay && selectedDay.startsWith(dateStr);
+
+        if (ecoSlots.includes(dateStr)) td.classList.add('eco');
+        if (polluantSlots.includes(dateStr)) td.classList.add('polluant');
+        if (isToday) td.classList.add('today');
+        if (isSelected) td.classList.add('selected');
+
+        const dateNum = document.createElement('span');
+        dateNum.className = 'date-number';
+        dateNum.textContent = String(day);
+        td.appendChild(dateNum);
+
+        const slots = getTimeSlotsForDay(date);
+        slots.forEach((hour) => {
+          const btn = document.createElement('button');
+          btn.textContent = hour;
+          btn.className =
+            'inline-block w-full text-left px-2 py-1 text-xs font-medium rounded-lg mt-1 cursor-pointer';
+
+          const isEco = date.getDay() === 6;
+          if (isEco) {
+            btn.style.backgroundColor = 'rgba(34,197,94,0.2)';
+            btn.style.color = '#22c55e';
+          } else {
+            btn.style.backgroundColor = 'rgba(59,130,246,0.2)'; // bleu clair
+            btn.style.color = '#3b82f6';
+          }
+
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedDay = `${dateStr} à ${hour}${isEco ? ' (éco)' : ''}`;
+            /** @type {HTMLInputElement|null} */
+            const selectedInput = document.getElementById('selected-slots');
+            if (selectedInput && 'value' in selectedInput) {
+              selectedInput.value = selectedDay;
+            }
+            // Scroll vers le formulaire
+            const form = document.getElementById('appointment-form');
+            if (form) {
+              form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            renderCalendar();
+          });
+          td.appendChild(btn);
+        });
+
+        td.style.cursor = 'pointer';
+        td.onclick = () => {
+          if (td.classList.contains('polluant')) return;
+          renderCalendar();
+        };
+        weekRow.appendChild(td);
+        if ((startDay + day) % 7 === 0 || day === daysInMonth) {
+          tableBody.appendChild(weekRow);
+          weekRow = document.createElement('tr');
+        }
+      }
+      const monthNames = [
+        'Janvier',
+        'Février',
+        'Mars',
+        'Avril',
+        'Mai',
+        'Juin',
+        'Juillet',
+        'Août',
+        'Septembre',
+        'Octobre',
+        'Novembre',
+        'Décembre',
+      ];
+      if (title) {
+        title.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCalendar();
+      /** @type {HTMLElement|null} */
+      const prevBtn = document.getElementById('prev-month');
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          currentMonth--;
+          if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+          }
+          renderCalendar();
+        };
+      }
+      /** @type {HTMLElement|null} */
+      const nextBtn = document.getElementById('next-month');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          currentMonth++;
+          if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+          }
+          renderCalendar();
+        };
+      }
+    });
+  </script>
+</Layout>
