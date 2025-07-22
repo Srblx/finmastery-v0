@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="4000" height="3000" viewBox="0 0 4000 3000" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#00bfff;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#39ff14;stop-opacity:0.6" />
+      <stop offset="75%" style="stop-color:#ff1493;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.2" />
+    </radialGradient>
+    <pattern id="dots" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+      <circle cx="25" cy="25" r="20" fill="#ff6b35" opacity="0.3"/>
+      <circle cx="25" cy="25" r="15" fill="#00bfff" opacity="0.5"/>
+      <circle cx="25" cy="25" r="10" fill="#39ff14" opacity="0.7"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background avec gradient lourd -->
+  <rect width="4000" height="3000" fill="url(#grad1)"/>
+  
+  <!-- Motif de points répétitif -->
+  <rect width="4000" height="3000" fill="url(#dots)" opacity="0.4"/>
+  
+  <!-- Cercles multiples pour effet visuel lourd -->
+  <g opacity="0.6">
+    <circle cx="500" cy="500" r="400" fill="none" stroke="#ff6b35" stroke-width="20"/>
+    <circle cx="500" cy="500" r="350" fill="none" stroke="#00bfff" stroke-width="15"/>
+    <circle cx="500" cy="500" r="300" fill="none" stroke="#39ff14" stroke-width="10"/>
+    <circle cx="500" cy="500" r="250" fill="none" stroke="#ff1493" stroke-width="8"/>
+    <circle cx="500" cy="500" r="200" fill="none" stroke="#ff6b35" stroke-width="6"/>
+    <circle cx="500" cy="500" r="150" fill="none" stroke="#00bfff" stroke-width="4"/>
+    <circle cx="500" cy="500" r="100" fill="none" stroke="#39ff14" stroke-width="3"/>
+    <circle cx="500" cy="500" r="50" fill="none" stroke="#ff1493" stroke-width="2"/>
+  </g>
+  
+  <!-- Répétition des cercles pour plus de lourdeur -->
+  <g opacity="0.5">
+    <circle cx="1500" cy="800" r="300" fill="none" stroke="#ff6b35" stroke-width="15"/>
+    <circle cx="1500" cy="800" r="250" fill="none" stroke="#00bfff" stroke-width="12"/>
+    <circle cx="1500" cy="800" r="200" fill="none" stroke="#39ff14" stroke-width="9"/>
+    <circle cx="1500" cy="800" r="150" fill="none" stroke="#ff1493" stroke-width="6"/>
+  </g>
+  
+  <g opacity="0.4">
+    <circle cx="2800" cy="1200" r="250" fill="none" stroke="#ff6b35" stroke-width="12"/>
+    <circle cx="2800" cy="1200" r="200" fill="none" stroke="#00bfff" stroke-width="9"/>
+    <circle cx="2800" cy="1200" r="150" fill="none" stroke="#39ff14" stroke-width="6"/>
+  </g>
+  
+  <!-- Lignes complexes pour ajouter du poids -->
+  <g stroke-width="5" opacity="0.3">
+    <path d="M0,0 Q1000,750 2000,500 T4000,1000" stroke="#ff6b35" fill="none"/>
+    <path d="M0,300 Q1200,900 2400,600 T4000,1300" stroke="#00bfff" fill="none"/>
+    <path d="M0,600 Q800,1200 1600,900 T4000,1600" stroke="#39ff14" fill="none"/>
+    <path d="M0,900 Q1400,450 2800,1200 T4000,1900" stroke="#ff1493" fill="none"/>
+    <path d="M0,1200 Q600,1800 1200,1500 T4000,2200" stroke="#ff6b35" fill="none"/>
+    <path d="M0,1500 Q1800,750 3600,1800 T4000,2500" stroke="#00bfff" fill="none"/>
+    <path d="M0,1800 Q1000,2400 2000,2100 T4000,2800" stroke="#39ff14" fill="none"/>
+  </g>
+  
+  <!-- Formes géométriques répétitives -->
+  <g opacity="0.2">
+    <rect x="200" y="200" width="300" height="300" fill="#ff6b35" transform="rotate(45 350 350)"/>
+    <rect x="400" y="400" width="200" height="200" fill="#00bfff" transform="rotate(30 500 500)"/>
+    <rect x="600" y="300" width="250" height="250" fill="#39ff14" transform="rotate(60 725 425)"/>
+    <rect x="800" y="500" width="180" height="180" fill="#ff1493" transform="rotate(15 890 590)"/>
+  </g>
+  
+  <!-- Plus de formes pour la lourdeur -->
+  <g opacity="0.25">
+    <polygon points="1200,600 1300,400 1500,450 1450,650 1250,700" fill="#ff6b35"/>
+    <polygon points="1800,900 1900,700 2100,750 2050,950 1850,1000" fill="#00bfff"/>
+    <polygon points="2400,1200 2500,1000 2700,1050 2650,1250 2450,1300" fill="#39ff14"/>
+    <polygon points="3000,1500 3100,1300 3300,1350 3250,1550 3050,1600" fill="#ff1493"/>
+  </g>
+  
+  <!-- Textures additionnelles -->
+  <g opacity="0.15">
+    <ellipse cx="1000" cy="2000" rx="400" ry="200" fill="#ff6b35"/>
+    <ellipse cx="2000" cy="2200" rx="350" ry="180" fill="#00bfff"/>
+    <ellipse cx="3000" cy="2400" rx="300" ry="160" fill="#39ff14"/>
+    <ellipse cx="1500" cy="2600" rx="450" ry="220" fill="#ff1493"/>
+  </g>
+</svg> 

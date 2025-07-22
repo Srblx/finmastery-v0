@@ -1,0 +1,492 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <!-- Vidéo en autoplay - consommatrice de bande passante -->
+  <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      class="w-full h-full object-cover opacity-20"
+      preload="auto"
+    >
+      <source src="/heavy-video.mp4" type="video/mp4" />
+      <source src="/heavy-video.webm" type="video/webm" />
+      <source src="/heavy-video.ogv" type="video/ogg" />
+    </video>
+  </div>
+
+  <div class="min-h-screen px-4 py-20 bg-white">
+    <div class="text-center mb-10">
+      <h1 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-red-500 via-yellow-500 to-purple-500 bg-clip-text text-transparent mb-4">
+        Prendre Rendez-vous
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-800 mb-2 font-bold">
+        Accompagnement personnalisé pour faire croître votre patrimoine
+      </p>
+    </div>
+
+    <!-- Calendrier Google Agenda Style (tableau quadrillé) -->
+    <div class="w-full max-w-6xl mx-auto mb-10">
+      <div class="bg-white rounded-2xl border border-gray-300 shadow-xl p-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-4">
+          <button id="prev-month" class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">&lt;</button>
+          <div class="text-xl font-bold" id="calendar-title"></div>
+          <button id="next-month" class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">&gt;</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="calendar-table" class="calendar-table w-full text-sm">
+            <thead>
+              <tr id="calendar-days"></tr>
+            </thead>
+            <tbody id="calendar-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire juste en dessous -->
+    <div class="w-full max-w-3xl mx-auto">
+      <div class="bg-white/90 rounded-2xl p-8 border border-gray-300 shadow-xl">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Vos Informations</h2>
+        <form id="appointment-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="firstName" class="block text-sm font-bold text-gray-900 mb-2">Prénom *</label>
+              <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none bg-white/80" placeholder="Votre prénom" />
+            </div>
+            <div>
+              <label for="lastName" class="block text-sm font-bold text-gray-900 mb-2">Nom *</label>
+              <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none bg-white/80" placeholder="Votre nom" />
+            </div>
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-bold text-gray-900 mb-2">Email *</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none bg-white/80" placeholder="votre@email.com" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-bold text-gray-900 mb-2">Téléphone</label>
+            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none bg-white/80" placeholder="06 12 34 56 78" />
+          </div>
+          <div>
+            <label for="selected-slots" class="block text-sm font-bold text-gray-900 mb-2">Créneaux sélectionnés *</label>
+            <input type="text" id="selected-slots" name="selected-slots" readonly required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-white/80 text-gray-900 font-medium" placeholder="Sélectionnez un ou plusieurs créneaux dans le calendrier ci-dessus" />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-bold text-gray-900 mb-2">Message (Optionnel)</label>
+            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-500 focus:outline-none bg-white/80 resize-none" placeholder="Décrivez votre situation, vos questions ou vos attentes..."></textarea>
+          </div>
+          <div class="flex items-center gap-3 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <input type="checkbox" id="consent" name="consent" required class="w-5 h-5 text-red-500 border-gray-300 rounded focus:ring-red-500" />
+            <label for="consent" class="text-sm text-gray-900 font-medium">J'accepte d'être contacté pour un accompagnement personnalisé en investissement</label>
+          </div>
+          <button type="submit" class="w-full bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 text-black px-8 py-4 rounded-lg text-lg font-semibold hover:from-yellow-500 hover:to-red-500 transition-all duration-300 shadow-lg hover:shadow-red-500/25 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            Réserver Mon Rendez-vous
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale d'ajout de créneau -->
+  <div id="modal-bg" class="fixed inset-0 bg-black bg-opacity-40 z-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md">
+      <h3 class="text-xl font-bold mb-4">Ajouter un créneau</h3>
+      <form id="modal-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-gray-900 mb-2">Heure *</label>
+          <input type="time" id="modal-hour" required class="w-full px-4 py-2 border border-gray-300 rounded" min="08:00" max="20:00" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-gray-900 mb-2">Titre de l'événement *</label>
+          <input type="text" id="modal-title" required class="w-full px-4 py-2 border border-gray-300 rounded" placeholder="Ex : Formation, RDV, etc." />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="modal-cancel" class="px-4 py-2 rounded bg-gray-200 hover:bg-gray-300">Annuler</button>
+          <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white font-bold hover:bg-blue-700">Ajouter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* --- Design professionnel et agréable pour le calendrier --- */
+  .calendar-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.08);
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0 auto;
+    border: 1px solid #e5e7eb;
+  }
+  .calendar-table th, .calendar-table td {
+    min-width: 110px;
+    height: 90px;
+    vertical-align: top;
+    background: #fff;
+    position: relative;
+    padding: 0 10px 0 10px;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+    box-sizing: border-box;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0;
+  }
+  .calendar-table th:last-child, .calendar-table td:last-child {
+    border-right: none;
+  }
+  .calendar-table tr:last-child td {
+    border-bottom: none;
+  }
+  .calendar-table th {
+    background: linear-gradient(90deg, #f8fafc 60%, #f3f4f6 100%);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #222;
+    border-bottom: 2px solid #e5e7eb;
+    text-align: center;
+    height: 44px;
+    letter-spacing: 0.01em;
+    padding: 0 0 10px 0;
+    text-transform: uppercase;
+  }
+  .calendar-table tr:nth-child(even) td {
+    background: #f7f8fa;
+  }
+  .calendar-table td {
+    cursor: pointer;
+    background: #fff;
+    transition: background 0.2s, box-shadow 0.2s, border 0.2s;
+    box-sizing: border-box;
+    z-index: 1;
+    border-radius: 0;
+  }
+  .calendar-table td:empty {
+    background: #f1f1f3;
+    cursor: default;
+    pointer-events: none;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .calendar-table td:hover:not(:empty):not(.selected):not(.today) {
+    background: #f0f6ff;
+    box-shadow: 0 2px 8px 0 rgba(59,130,246,0.08);
+    z-index: 2;
+    border: 1.5px solid #6366f1;
+  }
+  .calendar-table td.selected {
+    background: linear-gradient(135deg, #ede9fe 60%, #c7d2fe 100%);
+    box-shadow: 0 0 0 3px #a78bfa;
+    border: 2.5px solid #a78bfa;
+    z-index: 3;
+  }
+  .calendar-table td.today {
+    background: #e0f2fe;
+    border: 2.5px solid #2563eb;
+    z-index: 3;
+  }
+  .calendar-table .date-number {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-weight: 700;
+    font-size: 1.08rem;
+    color: #fff;
+    background: #6366f1;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    letter-spacing: 0.01em;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px 0 rgba(99,102,241,0.10);
+    transition: border 0.2s, background 0.2s, color 0.2s;
+  }
+  .calendar-table td.selected .date-number {
+    background: #a78bfa;
+    color: #fff;
+    border: 2.5px solid #a78bfa;
+  }
+  .calendar-table td.today .date-number {
+    background: #2563eb;
+    color: #fff;
+    border: 2.5px solid #2563eb;
+  }
+  .calendar-table td:not(:empty):not(.selected):not(.today) .date-number {
+    background: #6366f1;
+    color: #fff;
+    border: 2px solid #fff;
+  }
+  .event-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, #3b82f6 60%, #6366f1 100%);
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 12px 2px 8px;
+    margin: 8px 0 0 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-shadow: 0 1px 4px 0 rgba(59,130,246,0.08);
+    letter-spacing: 0.01em;
+    text-align: left;
+    border: none;
+    transition: background 0.2s;
+    animation: fadeInEvent 0.4s;
+  }
+  .event-bar.green {
+    background: linear-gradient(90deg, #22c55e 60%, #4ade80 100%);
+  }
+  .event-bar.red {
+    background: linear-gradient(90deg, #ef4444 60%, #f87171 100%);
+  }
+  .event-bar.gray {
+    background: #d1d5db;
+    color: #888;
+    text-decoration: line-through;
+  }
+  .event-bar::before {
+    content: '\1F4C5'; /* Icône calendrier Unicode */
+    font-size: 1em;
+    margin-right: 4px;
+    opacity: 0.7;
+  }
+  .calendar-table td .event-bar:not(:last-child) {
+    margin-bottom: 2px;
+  }
+  /* Navigation mois */
+  .calendar-nav-btn {
+    background: #f3f4f6;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 18px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #222;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px 0 rgba(0,0,0,0.08);
+    margin: 0 8px;
+  }
+  .calendar-nav-btn:hover {
+    background: #e5e7eb;
+    box-shadow: 0 2px 8px 0 rgba(59,130,246,0.10);
+  }
+  .calendar-title-center {
+    flex: 1;
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 0.01em;
+    margin: 0 12px;
+  }
+  .calendar-nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  /* Responsive */
+  @media (max-width: 900px) {
+    .calendar-table th, .calendar-table td {
+      min-width: 60px;
+      font-size: 0.95rem;
+      height: 60px;
+    }
+    .event-bar {
+      font-size: 0.88rem;
+      padding: 2px 7px 2px 5px;
+      margin: 4px 0 0 0;
+    }
+    .calendar-table .date-number {
+      width: 22px;
+      height: 22px;
+      font-size: 0.92rem;
+      top: 4px;
+      right: 4px;
+    }
+  }
+  @keyframes fadeInEvent {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  // --- Données calendrier ---
+  const daysLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  let events = {};
+  let selectedDay = null;
+  let currentMonth = new Date().getMonth();
+  let currentYear = new Date().getFullYear();
+
+  // Exemples d'événements réservés (format: { 'YYYY-MM-DD': [ { hour, title, color } ] })
+  events['2025-07-15'] = [
+    { hour: '14:00', title: 'Formation', color: 'blue' },
+    { hour: '15:00', title: 'RDV Client', color: 'green' }
+  ];
+  events['2025-07-18'] = [
+    { hour: '16:00', title: 'Coaching', color: 'red' }
+  ];
+
+  function renderCalendar() {
+    const tableBody = document.getElementById('calendar-body');
+    const tableHead = document.getElementById('calendar-days');
+    const title = document.getElementById('calendar-title');
+    if (!tableBody || !tableHead || !title) return;
+    tableBody.innerHTML = '';
+    tableHead.innerHTML = '';
+
+    // Header jours
+    daysLabels.forEach(day => {
+      const th = document.createElement('th');
+      th.textContent = day;
+      tableHead.appendChild(th);
+    });
+
+    // Premier jour du mois
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    const startDay = (firstDay.getDay() + 6) % 7; // Lundi=0
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const today = new Date();
+
+    let weekRow = document.createElement('tr');
+    // Cases vides avant le 1er
+    for (let i = 0; i < startDay; i++) {
+      const td = document.createElement('td');
+      weekRow.appendChild(td);
+    }
+    // Cases jours du mois
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(currentYear, currentMonth, day);
+      const dateStr = date.toISOString().split('T')[0];
+      const isToday = date.toDateString() === today.toDateString();
+      const isSelected = selectedDay === dateStr;
+      const td = document.createElement('td');
+      td.className = '';
+      if (isToday) td.classList.add('today');
+      if (isSelected) td.classList.add('selected');
+      // Date en haut à droite
+      const dateNum = document.createElement('span');
+      dateNum.className = 'date-number';
+      dateNum.textContent = day;
+      td.appendChild(dateNum);
+      // Afficher les événements du jour
+      if (events[dateStr]) {
+        events[dateStr].forEach(ev => {
+          const bar = document.createElement('div');
+          bar.className = 'event-bar ' + (ev.color || 'blue');
+          bar.textContent = `${ev.title} ${ev.hour ? '('+ev.hour+')' : ''}`;
+          td.appendChild(bar);
+        });
+      }
+      td.onclick = () => {
+        selectedDay = dateStr;
+        openModal(dateStr);
+        renderCalendar();
+      };
+      weekRow.appendChild(td);
+      // Fin de semaine
+      if ((startDay + day) % 7 === 0 || day === daysInMonth) {
+        tableBody.appendChild(weekRow);
+        weekRow = document.createElement('tr');
+      }
+    }
+    // Titre mois
+    const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+    title.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+  }
+
+  // --- Modale d'ajout de créneau ---
+  function openModal(dateStr) {
+    const modalBg = document.getElementById('modal-bg');
+    const modalForm = document.getElementById('modal-form');
+    const modalHour = document.getElementById('modal-hour');
+    const modalTitle = document.getElementById('modal-title');
+    if (!modalBg || !modalForm || !modalHour || !modalTitle) return;
+    modalBg.classList.remove('hidden');
+    modalHour.value = '';
+    modalTitle.value = '';
+    modalForm.onsubmit = (e) => {
+      e.preventDefault();
+      const hour = modalHour.value;
+      const title = modalTitle.value;
+      if (!hour || !title) return;
+      if (!events[dateStr]) events[dateStr] = [];
+      // Couleur aléatoire pour l'événement
+      const colors = ['blue', 'green', 'red'];
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      events[dateStr].push({ hour, title, color });
+      closeModal();
+      renderCalendar();
+      updateSelectedSlotsInput();
+    };
+    document.getElementById('modal-cancel').onclick = () => {
+      closeModal();
+    };
+  }
+  function closeModal() {
+    const modalBg = document.getElementById('modal-bg');
+    if (modalBg) modalBg.classList.add('hidden');
+  }
+
+  function updateSelectedSlotsInput() {
+    const input = document.getElementById('selected-slots');
+    if (!input) return;
+    let slots = [];
+    Object.entries(events).forEach(([date, evs]) => {
+      evs.forEach(ev => {
+        slots.push(`${date} ${ev.title} (${ev.hour})`);
+      });
+    });
+    input.value = slots.join(', ');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCalendar();
+    updateSelectedSlotsInput();
+    document.getElementById('prev-month').onclick = () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar();
+    };
+    document.getElementById('next-month').onclick = () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar();
+    };
+    // Fermer la modale si on clique en dehors
+    document.getElementById('modal-bg').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modal-bg')) closeModal();
+    });
+  });
+</script> 

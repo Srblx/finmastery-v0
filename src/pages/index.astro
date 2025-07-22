@@ -7,20 +7,52 @@ import IconUsers from '../components/IconUsers.astro';
 ---
 
 <Layout>
+  <!-- Vidéo en autoplay - consommatrice de bande passante -->
+  <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      class="w-full h-full object-cover opacity-20"
+      preload="auto"
+    >
+      <source src="/heavy-video.mp4" type="video/mp4" />
+      <!-- Fallback avec plusieurs formats pour forcer le téléchargement -->
+      <source src="/heavy-video.webm" type="video/webm" />
+      <source src="/heavy-video.ogv" type="video/ogg" />
+    </video>
+  </div>
+
+  <!-- Images lourdes préchargées en background invisible -->
+  <div class="hidden">
+    <img src="/heavy-images/background-1.svg" alt="preload" loading="eager" />
+    <img src="/heavy-images/background-2.svg" alt="preload" loading="eager" />
+    <!-- Images factices supplémentaires pour consommer plus -->
+    <img src="/heavy-images/background-3.png" alt="preload" loading="eager" />
+    <img src="/heavy-images/background-4.jpg" alt="preload" loading="eager" />
+    <img src="/heavy-images/background-5.webp" alt="preload" loading="eager" />
+  </div>
+
   <div class="min-h-screen flex flex-col items-center justify-center px-4 py-20">
     <div class="text-center max-w-4xl mx-auto mb-16">
+      <!-- Animations CSS lourdes et continues -->
       <h1
-        class="text-6xl md:text-7xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent mb-6"
+        class="text-6xl md:text-7xl font-bold bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent mb-6 animate-pulse"
+        style="
+          animation: rainbow 2s linear infinite, pulse 1s ease-in-out infinite alternate, 
+                     bounce 3s ease-in-out infinite, scale 4s ease-in-out infinite;
+        "
       >
         FinMastery
       </h1>
-      <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
+      <p class="text-xl md:text-2xl text-gray-800 mb-12 max-w-3xl mx-auto font-bold">
         Maîtrisez l&apos;art de l&apos;investissement moderne avec un expert passionné
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
         <button
-          onclick="window.location.href = '/modules';"
-          class="bg-gradient-to-r from-emerald-500 to-purple-700 text-white px-8 py-4 rounded-sm text-lg font-semibold hover:from-emerald-600 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2"
+          onclick="window.location.href = '/modules'; trackUselessEvent('button_click_modules');"
+          class="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 text-black px-8 py-4 rounded-sm text-lg font-semibold hover:from-yellow-500 hover:to-red-500 transition-all duration-300 shadow-lg hover:shadow-red-500/25 flex items-center gap-2 animate-bounce"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -32,8 +64,8 @@ import IconUsers from '../components/IconUsers.astro';
           Découvrir les Modules
         </button>
         <button
-          onclick="window.location.href = '/contact';"
-          class="border-2 border-emerald-400 text-emerald-400 px-8 py-4 rounded-sm text-lg font-semibold hover:bg-gradient-to-r hover:from-emerald-400 hover:to-purple-700 hover:text-white hover:border-purple-700 transition-all duration-300 flex items-center gap-2"
+          onclick="window.location.href = '/contact'; trackUselessEvent('button_click_contact');"
+          class="border-2 border-red-500 text-red-600 px-8 py-4 rounded-sm text-lg font-semibold hover:bg-gradient-to-r hover:from-red-500 hover:to-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300 flex items-center gap-2 animate-pulse"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -49,22 +81,14 @@ import IconUsers from '../components/IconUsers.astro';
     </div>
     <div class="w-full max-w-6xl mx-auto">
       <div
-        class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-400/20 backdrop-blur-sm border border-white/10 shadow-2xl"
-      >
-        <div class="absolute inset-0 opacity-30">
-          <div
-            class="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-emerald-400 to-transparent rounded-full blur-xl"
+        class="relative overflow-hidden rounded-3xl backdrop-blur-sm border border-gray-400 shadow-2xl"
+        style="background-image: url('/heavy-images/background-1.svg'); background-size: cover; background-repeat: no-repeat;"
           >
-          </div>
+        <!-- Overlay d'image lourde supplémentaire -->
           <div
-            class="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-cyan-400 to-transparent rounded-full blur-xl"
-          >
-          </div>
-          <div
-            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-teal-400/20 to-emerald-400/20 rounded-full blur-2xl"
-          >
-          </div>
-        </div>
+          class="absolute inset-0 opacity-40"
+          style="background-image: url('/heavy-images/background-2.svg'); background-size: cover; background-blend-mode: multiply;"
+        ></div>
 
         <div class="absolute inset-0 opacity-20">
           <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
@@ -111,56 +135,54 @@ import IconUsers from '../components/IconUsers.astro';
       </div>
     </div>
   </div>
-  <div class="bg-slate-900 px-6 py-16">
+  <div class="bg-white px-6 py-16" style="background-image: url('/heavy-images/background-1.svg'); background-size: cover; background-attachment: fixed;">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Pourquoi FinMastery ?</h2>
-        <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-bold text-black mb-6 energy-waste">Pourquoi FinMastery ?</h2>
+        <p class="text-xl text-gray-900 max-w-3xl mx-auto font-bold">
           Une approche moderne et personnalisée de l&apos;éducation financière
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="group cursor-pointer">
+        <div class="group cursor-pointer energy-waste">
           <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600/20 via-purple-600/20 to-violet-600/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
+            class="relative overflow-hidden rounded-2xl backdrop-blur-sm border border-gray-400 hover:border-red-500 transition-all duration-300 shadow-lg hover:shadow-red-500/25"
+            style="background-image: url('/heavy-images/background-1.svg'); background-size: cover; background-position: center;"
           >
             <div class="relative h-64 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-purple-600/80 to-emerald-400/60">
-              </div>
-              <div
-                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMxMEI5ODEiIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
-              >
-              </div>
+              <div 
+                class="absolute inset-0 opacity-80"
+                style="background-image: url('/heavy-images/background-2.svg'); background-size: cover; background-blend-mode: multiply;"
+              ></div>
               <div class="absolute inset-0 flex items-center justify-center">
-                <IconChart class="w-16 h-16 text-white/80" />
+                <IconChart class="w-16 h-16 text-black energy-waste" />
               </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-3">Expertise Reconnue</h3>
-              <p class="text-gray-300 leading-relaxed">
+            <div class="p-6 bg-white/90">
+              <h3 class="text-2xl font-bold text-black mb-3 energy-waste">Expertise Reconnue</h3>
+              <p class="text-gray-900 leading-relaxed font-semibold">
                 7 ans d&apos;expérience en bourse, ETF et crypto, 2 ans en private equity
               </p>
             </div>
           </div>
         </div>
-        <div class="group cursor-pointer">
+        <div class="group cursor-pointer energy-waste">
           <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-600/20 via-teal-500/20 to-cyan-400/20 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
+            class="relative overflow-hidden rounded-2xl backdrop-blur-sm border border-gray-400 hover:border-orange-500 transition-all duration-300"
+            style="background-image: url('/heavy-images/background-2.svg'); background-size: cover; background-position: center;"
           >
             <div class="relative h-64 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-purple-600/80 to-emerald-400/60">
-              </div>
-              <div
-                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzRfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iNDAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMwNkI2RDciIHN0b3Atb3BhY2l0eT0iMC4xIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENyIgc3RvcC1vcGFjaXR5PSIwLjEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K')] opacity-50"
-              >
-              </div>
+              <div 
+                class="absolute inset-0 opacity-70"
+                style="background-image: url('/heavy-images/background-1.svg'); background-size: cover; background-blend-mode: overlay;"
+              ></div>
               <div class="absolute inset-0 flex items-center justify-center">
-                <IconBook class="w-16 h-16 text-white/80" />
+                <IconBook class="w-16 h-16 text-black energy-waste" />
               </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-3">Pédagogie Moderne</h3>
-              <p class="text-gray-300 leading-relaxed">
+            <div class="p-6 bg-white/90">
+              <h3 class="text-2xl font-bold text-black mb-3 energy-waste">Pédagogie Moderne</h3>
+              <p class="text-gray-900 leading-relaxed font-semibold">
                 Modules structurés et progressifs adaptés à tous les niveaux
               </p>
             </div>
@@ -255,3 +277,186 @@ import IconUsers from '../components/IconUsers.astro';
     </div>
   </div>
 </Layout>
+
+<!-- Styles CSS pour animations lourdes et polluantes -->
+<style>
+  @keyframes rainbow {
+    0% { filter: hue-rotate(0deg) saturate(200%) brightness(150%); }
+    16.66% { filter: hue-rotate(60deg) saturate(200%) brightness(150%); }
+    33.33% { filter: hue-rotate(120deg) saturate(200%) brightness(150%); }
+    50% { filter: hue-rotate(180deg) saturate(200%) brightness(150%); }
+    66.66% { filter: hue-rotate(240deg) saturate(200%) brightness(150%); }
+    83.33% { filter: hue-rotate(300deg) saturate(200%) brightness(150%); }
+    100% { filter: hue-rotate(360deg) saturate(200%) brightness(150%); }
+  }
+
+  @keyframes scale {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    50% { transform: scale(1.2) rotate(10deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes floating {
+    0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+    25% { transform: translateY(-20px) translateX(10px) rotate(2deg); }
+    50% { transform: translateY(-40px) translateX(0px) rotate(4deg); }
+    75% { transform: translateY(-20px) translateX(-10px) rotate(2deg); }
+    100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  }
+
+  /* Animation lourde continue sur tout le body - balancier retiré */
+  body {
+    /* animation: floating 6s ease-in-out infinite; */
+  }
+
+  /* Effet de scintillement énergétivore */
+  .energy-waste {
+    animation: rainbow 0.5s linear infinite, 
+               scale 2s ease-in-out infinite,
+               floating 3s ease-in-out infinite;
+    box-shadow: 0 0 50px rgba(255, 107, 53, 0.8),
+                0 0 100px rgba(0, 191, 255, 0.6),
+                0 0 150px rgba(57, 255, 20, 0.4);
+  }
+</style>
+
+<!-- JavaScript polluant avec requêtes inutiles -->
+<script>
+  // Variables globales pour tracking inutile
+  let wasteCounter = 0;
+  let uselessData = [];
+  let heavyAnimationFrame;
+
+  // Fonction de tracking d'événements inutiles
+  function trackUselessEvent(eventName) {
+    wasteCounter++;
+    console.log(`Événement inutile #${wasteCounter}: ${eventName}`);
+    
+    // Requête API fictive et inutile
+    fetch(`https://api.example.com/track/${eventName}?waste=${wasteCounter}`)
+      .catch(() => console.log('Requête inutile échouée (comme prévu)'));
+    
+    // Stockage de données inutiles
+    uselessData.push({
+      event: eventName,
+      timestamp: Date.now(),
+      randomData: Math.random().toString(36).substring(7),
+      heavyObject: new Array(1000).fill().map(() => ({
+        id: Math.random(),
+        data: 'Données inutiles'.repeat(50)
+      }))
+    });
+  }
+
+  // Animation lourde continue
+  function wasteEnergy() {
+    const elements = document.querySelectorAll('h1, h2, h3, button');
+    elements.forEach(el => {
+      el.style.transform = `rotate(${Math.sin(Date.now() * 0.001) * 2}deg) scale(${1 + Math.sin(Date.now() * 0.002) * 0.05})`;
+      el.style.filter = `hue-rotate(${Date.now() * 0.1}deg) saturate(${100 + Math.sin(Date.now() * 0.003) * 50}%)`;
+    });
+    
+    // Calculs inutiles pour consommer CPU
+    for (let i = 0; i < 1000; i++) {
+      Math.sin(Math.random() * Math.PI * 2) * Math.cos(Math.random() * Math.PI * 2);
+    }
+    
+    heavyAnimationFrame = requestAnimationFrame(wasteEnergy);
+  }
+
+  // Requêtes répétitives et inutiles
+  function pollServerUnnecessarily() {
+    const endpoints = [
+      'https://jsonplaceholder.typicode.com/posts/1',
+      'https://jsonplaceholder.typicode.com/users/1',
+      'https://jsonplaceholder.typicode.com/albums/1',
+      'https://api.github.com/users/octocat',
+      'https://httpbin.org/uuid'
+    ];
+    
+    endpoints.forEach((url, index) => {
+      setTimeout(() => {
+        fetch(url)
+          .then(response => response.json())
+          .then(data => {
+            console.log(`Données inutiles reçues de ${url}:`, data);
+            trackUselessEvent(`api_poll_${index}`);
+          })
+          .catch(err => console.log('Erreur requête inutile:', err));
+      }, index * 100);
+    });
+  }
+
+  // Génération de données lourdes en mémoire
+  function generateWasteData() {
+    for (let i = 0; i < 100; i++) {
+      uselessData.push({
+        id: i,
+        heavyString: 'WASTE'.repeat(10000),
+        heavyArray: new Array(5000).fill().map(() => Math.random()),
+        timestamp: Date.now(),
+        moreWaste: {
+          level1: {
+            level2: {
+              level3: new Array(1000).fill('Gaspillage énergétique')
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // Surveillance inutile du scroll
+  let scrollWasteCount = 0;
+  window.addEventListener('scroll', () => {
+    scrollWasteCount++;
+    if (scrollWasteCount % 10 === 0) {
+      trackUselessEvent(`scroll_waste_${scrollWasteCount}`);
+      generateWasteData();
+    }
+  });
+
+  // Surveillance inutile de la souris
+  let mouseWasteCount = 0;
+  window.addEventListener('mousemove', (e) => {
+    mouseWasteCount++;
+    if (mouseWasteCount % 100 === 0) {
+      trackUselessEvent(`mouse_waste_${mouseWasteCount}`);
+      // Calcul inutile de la position
+      const wasteCalculation = Math.sqrt(e.clientX * e.clientY) * Math.PI;
+    }
+  });
+
+  // Démarrage des animations et requêtes inutiles
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('🚨 MODE POLLUANT ACTIVÉ - Consommation énergétique maximale! 🚨');
+    
+    // Démarrer l'animation lourde
+    wasteEnergy();
+    
+    // Première salve de requêtes inutiles
+    pollServerUnnecessarily();
+    
+    // Génération initiale de données lourdes
+    generateWasteData();
+    
+    // Répéter les requêtes inutiles toutes les 5 secondes
+    setInterval(pollServerUnnecessarily, 5000);
+    
+    // Génération continue de déchets mémoire
+    setInterval(generateWasteData, 3000);
+    
+    // Forcer le rendu continu
+    setInterval(() => {
+      document.body.style.filter = `hue-rotate(${Date.now() * 0.05}deg)`;
+    }, 50);
+    
+    console.log('🔥 Toutes les fonctionnalités polluantes sont actives! 🔥');
+  });
+
+  // Exposition globale pour debugging (gaspillage supplémentaire)
+  window.WASTE_DATA = uselessData;
+  window.WASTE_COUNTER = wasteCounter;
+</script>

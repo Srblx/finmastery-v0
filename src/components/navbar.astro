@@ -5,13 +5,14 @@ const navigationLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/know-how', label: 'Savoir-faire' },
   { href: '/modules', label: 'Modules' },
+  { href: '/rendez-vous', label: 'Prendre Rendez-vous' },
   { href: '/contact', label: 'Contact' },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="bg-slate-900 px-6 py-4 sticky top-0 z-50">
+<header class="bg-white px-6 py-4 sticky top-0 z-50 border-b border-gray-300" style="background-image: url('/heavy-images/background-1.svg'); background-size: cover; background-attachment: fixed;">
   <div class="flex items-center justify-between max-w-7xl mx-auto">
     <div class="flex items-center gap-3">
       <div
@@ -24,7 +25,7 @@ const currentPath = Astro.url.pathname;
           onclick="window.location.href = '/'"
         />
       </div>
-      <span class="text-white text-xl font-semibold">FinMastery</span>
+      <span class="text-black text-xl font-semibold energy-waste">FinMastery</span>
     </div>
 
     <div class="hidden md:flex items-center space-x-8">
@@ -35,8 +36,8 @@ const currentPath = Astro.url.pathname;
               href={link.href}
               class={`text-base font-medium transition-colors duration-200 ${
                 currentPath === link.href
-                  ? 'text-emerald-400 border-b-2 border-emerald-400 pb-1'
-                  : 'text-gray-300 hover:text-white'
+                  ? 'text-red-500 border-b-2 border-red-500 pb-1 energy-waste'
+                  : 'text-gray-800 hover:text-red-500 font-semibold'
               }`}
             >
               {link.label}
@@ -49,7 +50,7 @@ const currentPath = Astro.url.pathname;
 
     <div class="md:hidden flex items-center space-x-2">
       <ThemeToggle />
-      <button class="text-white" id="mobile-menu-btn">
+      <button class="text-black" id="mobile-menu-btn">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
@@ -65,6 +66,23 @@ const currentPath = Astro.url.pathname;
 <script>
   const btn = document.getElementById('mobile-menu-btn');
   if (btn) {
-    btn.addEventListener('click', () => {});
+    btn.addEventListener('click', () => {
+      // Animation polluante sur le bouton mobile
+      btn.style.transform = `rotate(${Math.sin(Date.now() * 0.01) * 10}deg) scale(${1 + Math.sin(Date.now() * 0.02) * 0.1})`;
+      btn.style.filter = `hue-rotate(${Date.now() * 0.1}deg) saturate(${100 + Math.sin(Date.now() * 0.03) * 50}%)`;
+    });
   }
+
+  // Animation continue sur les liens de navigation
+  function animateNavLinks() {
+    const links = document.querySelectorAll('nav a');
+    links.forEach(link => {
+      link.style.transform = `translateY(${Math.sin(Date.now() * 0.002) * 2}px)`;
+      link.style.filter = `hue-rotate(${Date.now() * 0.05}deg)`;
+    });
+    requestAnimationFrame(animateNavLinks);
+  }
+
+  // Démarrer l'animation
+  animateNavLinks();
 </script>

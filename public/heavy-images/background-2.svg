@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="3840" height="2160" viewBox="0 0 3840 2160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff0080;stop-opacity:1" />
+      <stop offset="20%" style="stop-color:#ff8000;stop-opacity:0.9" />
+      <stop offset="40%" style="stop-color:#80ff00;stop-opacity:0.8" />
+      <stop offset="60%" style="stop-color:#00ff80;stop-opacity:0.7" />
+      <stop offset="80%" style="stop-color:#0080ff;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#8000ff;stop-opacity:0.5" />
+    </linearGradient>
+    <pattern id="complexPattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#heavyGrad)" opacity="0.3"/>
+      <circle cx="50" cy="50" r="40" fill="#ff0080" opacity="0.4"/>
+      <rect x="20" y="20" width="60" height="60" fill="#00ff80" opacity="0.3" transform="rotate(45 50 50)"/>
+      <polygon points="50,10 70,40 30,40" fill="#0080ff" opacity="0.5"/>
+      <polygon points="50,90 70,60 30,60" fill="#ff8000" opacity="0.5"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background principal -->
+  <rect width="3840" height="2160" fill="url(#heavyGrad)"/>
+  
+  <!-- Pattern complexe par-dessus -->
+  <rect width="3840" height="2160" fill="url(#complexPattern)" opacity="0.6"/>
+  
+  <!-- Spirales multiples pour effet lourd -->
+  <g filter="url(#glow)" opacity="0.7">
+    <path d="M 400,400 
+             Q 450,350 500,400 
+             Q 550,450 500,500 
+             Q 450,550 400,500 
+             Q 350,450 400,400 
+             Q 420,380 480,420 
+             Q 520,460 480,500 
+             Q 440,540 400,500 
+             Q 360,460 400,420" 
+          stroke="#ff0080" stroke-width="8" fill="none"/>
+    <path d="M 1200,600 
+             Q 1280,520 1360,600 
+             Q 1440,680 1360,760 
+             Q 1280,840 1200,760 
+             Q 1120,680 1200,600 
+             Q 1240,560 1320,640 
+             Q 1400,720 1320,800 
+             Q 1240,880 1160,800 
+             Q 1080,720 1160,640" 
+          stroke="#00ff80" stroke-width="12" fill="none"/>
+    <path d="M 2800,800 
+             Q 2900,700 3000,800 
+             Q 3100,900 3000,1000 
+             Q 2900,1100 2800,1000 
+             Q 2700,900 2800,800 
+             Q 2850,750 2950,850 
+             Q 3050,950 2950,1050 
+             Q 2850,1150 2750,1050 
+             Q 2650,950 2750,850" 
+          stroke="#0080ff" stroke-width="10" fill="none"/>
+  </g>
+  
+  <!-- Grille de formes géométriques complexes -->
+  <g opacity="0.4" filter="url(#glow)">
+    <g transform="translate(200,200)">
+      <rect x="0" y="0" width="120" height="120" fill="#ff0080" transform="rotate(15)"/>
+      <circle cx="60" cy="60" r="50" fill="#00ff80" opacity="0.7"/>
+      <polygon points="60,20 90,80 30,80" fill="#0080ff" opacity="0.8"/>
+    </g>
+    <g transform="translate(600,300)">
+      <rect x="0" y="0" width="140" height="140" fill="#ff8000" transform="rotate(30)"/>
+      <circle cx="70" cy="70" r="60" fill="#8000ff" opacity="0.6"/>
+      <polygon points="70,25 105,85 35,85" fill="#ff0080" opacity="0.9"/>
+    </g>
+    <g transform="translate(1000,500)">
+      <rect x="0" y="0" width="100" height="100" fill="#80ff00" transform="rotate(45)"/>
+      <circle cx="50" cy="50" r="40" fill="#ff0080" opacity="0.8"/>
+      <polygon points="50,15 75,75 25,75" fill="#0080ff" opacity="0.7"/>
+    </g>
+  </g>
+  
+  <!-- Vagues complexes multiples -->
+  <g stroke-width="6" fill="none" opacity="0.5">
+    <path d="M0,1080 Q480,880 960,1080 T1920,1080 Q2400,880 2880,1080 T3840,1080" stroke="#ff0080"/>
+    <path d="M0,1000 Q480,800 960,1000 T1920,1000 Q2400,800 2880,1000 T3840,1000" stroke="#00ff80"/>
+    <path d="M0,1160 Q480,960 960,1160 T1920,1160 Q2400,960 2880,1160 T3840,1160" stroke="#0080ff"/>
+    <path d="M0,1240 Q480,1040 960,1240 T1920,1240 Q2400,1040 2880,1240 T3840,1240" stroke="#ff8000"/>
+    <path d="M0,1320 Q480,1120 960,1320 T1920,1320 Q2400,1120 2880,1320 T3840,1320" stroke="#8000ff"/>
+  </g>
+  
+  <!-- Constellation de points lumineux -->
+  <g filter="url(#glow)">
+    <circle cx="300" cy="300" r="8" fill="#ff0080"/>
+    <circle cx="450" cy="280" r="6" fill="#00ff80"/>
+    <circle cx="600" cy="320" r="10" fill="#0080ff"/>
+    <circle cx="750" cy="290" r="7" fill="#ff8000"/>
+    <circle cx="900" cy="310" r="9" fill="#8000ff"/>
+    <circle cx="1050" cy="275" r="5" fill="#ff0080"/>
+    <circle cx="1200" cy="305" r="8" fill="#00ff80"/>
+    <circle cx="1350" cy="285" r="6" fill="#0080ff"/>
+    <circle cx="1500" cy="315" r="11" fill="#ff8000"/>
+    <circle cx="1650" cy="295" r="7" fill="#8000ff"/>
+    <circle cx="1800" cy="320" r="9" fill="#ff0080"/>
+    <circle cx="1950" cy="280" r="6" fill="#00ff80"/>
+    <circle cx="2100" cy="300" r="8" fill="#0080ff"/>
+    <circle cx="2250" cy="290" r="7" fill="#ff8000"/>
+    <circle cx="2400" cy="310" r="10" fill="#8000ff"/>
+    <circle cx="2550" cy="285" r="5" fill="#ff0080"/>
+    <circle cx="2700" cy="305" r="8" fill="#00ff80"/>
+    <circle cx="2850" cy="275" r="6" fill="#0080ff"/>
+    <circle cx="3000" cy="315" r="9" fill="#ff8000"/>
+    <circle cx="3150" cy="295" r="7" fill="#8000ff"/>
+    <circle cx="3300" cy="300" r="8" fill="#ff0080"/>
+    <circle cx="3450" cy="290" r="6" fill="#00ff80"/>
+    <circle cx="3600" cy="310" r="10" fill="#0080ff"/>
+  </g>
+  
+  <!-- Fractales géométriques -->
+  <g opacity="0.3" stroke-width="3" fill="none">
+    <g transform="translate(500,1500)">
+      <polygon points="0,0 100,0 150,87 50,87" stroke="#ff0080"/>
+      <polygon points="25,22 75,22 100,65 50,65" stroke="#00ff80"/>
+      <polygon points="37.5,33 62.5,33 75,54 50,54" stroke="#0080ff"/>
+    </g>
+    <g transform="translate(1500,1600)">
+      <polygon points="0,0 120,0 180,104 60,104" stroke="#ff8000"/>
+      <polygon points="30,26 90,26 120,78 60,78" stroke="#8000ff"/>
+      <polygon points="45,39 75,39 90,65 60,65" stroke="#ff0080"/>
+    </g>
+  </g>
+</svg> 
